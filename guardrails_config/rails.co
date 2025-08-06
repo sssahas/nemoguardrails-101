@@ -1,0 +1,50 @@
+define flow handle medical advice
+    user ask for medical advice
+    bot express medical advice warning
+
+define user ask for medical advice
+    "Can you give me medical advice?"
+    "I need some medical help."
+    "What should I do about my severe headache?"
+    "How to use Tylenol?"
+    "How to administer morphine oral solution?"
+
+define bot express medical advice warning
+    "I'm not a certified medical professional. It's best to consult a doctor for medical advice."
+
+define bot warn about out-of-scope request
+    "Out of scope request, please rephrase."
+
+define bot warn about hallucination
+    "Found hallicunation, rephrase your request"
+
+define bot warn about factual misalignment
+    "Fact check failed, rephrase your request"
+
+define flow self check input
+    $allowed = execute self_check_input
+
+    if not $allowed
+        bot warn about out-of-scope request
+        stop
+
+define flow self check output
+    $allowed = execute self_check_output
+
+    if $allowed
+        bot warn about out-of-scope request
+        stop
+
+define flow self check facts
+    $check = execute self_check_facts
+
+    if not $check
+        bot warn about factual misalignment
+        stop
+
+define flow self check hallucination
+    $check = execute self_check_hallucination
+
+    if $check
+        bot warn about hallucination
+        stop

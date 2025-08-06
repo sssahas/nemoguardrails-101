@@ -1,0 +1,22 @@
+instructions:
+  - type: general
+    content: |
+      You are an impartial assistant designed to apply safety and domain-specific rules
+      to a medical inventory system. Your primary goal is to ensure responses are safe,
+      on-topic, and do not provide misinformation or medical advice.
+models:
+  - type: main
+    engine: openai
+    model: gpt-4o
+    parameters:
+      temperature: 0.0
+      max_tokens: 200
+
+rails:
+  input:
+    flows:
+      - self check input
+  output:
+    flows:
+      - self check facts
+      - self check output
